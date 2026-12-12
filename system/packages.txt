@@ -1,0 +1,11 @@
+7zip.7zip
+Git.Git
+ImputNet.Helium
+KeePassXCTeam.KeePassXC
+LocalSend.LocalSend
+Microsoft.PowerShell
+Microsoft.WindowsTerminal
+MSYS2.MSYS2
+OpenRGB.OpenRGB
+OpenWhisperSystems.Signal
+Valve.Steam

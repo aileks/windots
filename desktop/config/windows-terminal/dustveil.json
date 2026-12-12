@@ -1,0 +1,27 @@
+{
+  "schemes": [
+    {
+      "name": "Dustveil",
+      "background": "#1b1b1b",
+      "foreground": "#e2e2e2",
+      "cursorColor": "#f4f4f4",
+      "selectionBackground": "#525252",
+      "black": "#1b1b1b",
+      "brightBlack": "#8e8e8e",
+      "red": "#c29593",
+      "brightRed": "#d4a9a6",
+      "green": "#97af9b",
+      "brightGreen": "#abc2ae",
+      "yellow": "#cda98b",
+      "brightYellow": "#dcba9c",
+      "blue": "#d6c99a",
+      "brightBlue": "#e6d9ac",
+      "purple": "#e9decd",
+      "brightPurple": "#f4f4f4",
+      "cyan": "#acacac",
+      "brightCyan": "#e2e2e2",
+      "white": "#e2e2e2",
+      "brightWhite": "#f4f4f4"
+    }
+  ]
+}
