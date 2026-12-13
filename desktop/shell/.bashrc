@@ -2,6 +2,8 @@
 
 # Environment
 export PATH="$(cygpath -Wu)/System32/OpenSSH:$HOME/.local/bin:$PATH"
+PATH+=":$(cygpath -F 38)/Git/cmd:$HOME/.cargo/bin:$(cygpath -F 28)/Microsoft/WindowsApps"
+export MSYS=winsymlinks:nativestrict
 export GREP_COLORS='mt=4;34'
 export LS_COLORS='rs=0:fi=37:di=37:ln=90:ex=34:pi=37:so=37:bd=37:cd=37:or=31:mi=31:su=37:sg=37:tw=37:ow=37:st=37'
 export EDITOR='emacsclient -t'

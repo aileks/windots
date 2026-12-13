@@ -8,4 +8,5 @@ Microsoft.WindowsTerminal
 MSYS2.MSYS2
 OpenRGB.OpenRGB
 OpenWhisperSystems.Signal
+TechPowerUp.NVCleanstall
 Valve.Steam

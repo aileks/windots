@@ -1,4 +1,5 @@
 bash-completion
+diffutils
 mingw-w64-ucrt-x86_64-bat
 mingw-w64-ucrt-x86_64-emacs
 mingw-w64-ucrt-x86_64-fd
