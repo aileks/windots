@@ -56,15 +56,23 @@ function Set-Git {
 
 function Set-KeePassXC {
     $path = "$env:APPDATA\KeePassXC\keepassxc.ini"
+    $settings = [string[]]@('Enabled=true', 'UseOpenSSH=true', 'UsePageant=false')
     $lines = [Collections.Generic.List[string]]::new()
     if (Test-Path -LiteralPath $path) { $lines.AddRange([IO.File]::ReadAllLines($path)) }
     if (!$lines.Contains('[SSHAgent]')) { $lines.Add('[SSHAgent]') }
     $start = $lines.IndexOf('[SSHAgent]') + 1
+    $current = [Collections.Generic.List[string]]::new()
     for ($i = $start; $i -lt $lines.Count -and $lines[$i] -notmatch '^\['; ) {
-        if ($lines[$i] -match '^(Enabled|UseOpenSSH|UsePageant)=') { $lines.RemoveAt($i) }
+        if ($lines[$i] -match '^(Enabled|UseOpenSSH|UsePageant)=') {
+            $current.Add($lines[$i])
+            $lines.RemoveAt($i)
+        }
         else { $i++ }
     }
-    $lines.InsertRange($start, [string[]]@('Enabled=true', 'UseOpenSSH=true', 'UsePageant=false'))
+    if ($current.Count -eq $settings.Count -and !(Compare-Object $current $settings)) { return }
+
+    if (Get-Process KeePassXC -ErrorAction SilentlyContinue) { throw 'Quit KeePassXC before configuring SSH.' }
+    $lines.InsertRange($start, $settings)
     Write-Configuration $path (($lines -join "`r`n") + "`r`n")
 }
 
@@ -152,7 +160,6 @@ function Set-Emacs {
     } finally { Remove-Item -LiteralPath $work.FullName -Recurse -Force }
 }
 
-if (Get-Process KeePassXC -ErrorAction SilentlyContinue) { throw 'Quit KeePassXC before configuring SSH.' }
 Set-Git
 Set-KeePassXC
 Install-Iosevka
