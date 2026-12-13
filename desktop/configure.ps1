@@ -139,30 +139,8 @@ function Set-Shells {
     Add-StartupLine $profilePath '. "$PSScriptRoot\dustveil.ps1"'
 }
 
-function Set-Emacs {
-    $emacs = "$bin\emacs.exe"
-    $directory = & $emacs -Q --batch --eval '(princ (expand-file-name user-emacs-directory))'
-    Install-Configuration 'emacs\dustveil-theme.el' (Join-Path $directory 'themes\dustveil-theme.el')
-    $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Programs'))\Emacs (UCRT64).lnk")
-    $shortcut.TargetPath = "$bin\runemacs.exe"
-    $shortcut.WorkingDirectory = $HOME
-    $shortcut.Save()
-
-    $work = New-Item -ItemType Directory -Path "$env:TEMP\windots-$([guid]::NewGuid())"
-    try {
-        Set-Content "$work\check.el" @(';;; -*- lexical-binding: t; -*-', '(defun windots-check () 42)')
-        Push-Location $work
-        try {
-            & $emacs -Q --batch --eval '(unless (native-comp-available-p) (kill-emacs 1))' `
-                --eval '(native-compile "check.el" "check.eln")'
-            if (!(Test-Path 'check.eln')) { throw 'Emacs native compilation failed.' }
-        } finally { Pop-Location }
-    } finally { Remove-Item -LiteralPath $work.FullName -Recurse -Force }
-}
-
 Set-Git
 Set-KeePassXC
 Install-Iosevka
 Set-Terminal
 Set-Shells
-Set-Emacs
