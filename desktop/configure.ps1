@@ -24,7 +24,14 @@ function Write-Configuration($Path, [string]$Content) {
 }
 
 function Install-Configuration($Source, $Path) {
-    Write-Configuration $Path ([IO.File]::ReadAllText("$config\$Source"))
+    $item = Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+    if ($item.LinkTarget -eq $Source) { return }
+    if ($item) {
+        Move-Item -LiteralPath $Path -Destination "$Path$backupSuffix"
+        Write-Host "Saved $Path$backupSuffix"
+    }
+    [IO.Directory]::CreateDirectory((Split-Path $Path)) | Out-Null
+    New-Item -ItemType SymbolicLink -Path $Path -Target $Source | Out-Null
 }
 
 function Add-StartupLine($Path, $Line) {
@@ -38,8 +45,8 @@ function Add-StartupLine($Path, $Line) {
 
 function Set-Git {
     $git = "$env:ProgramFiles\Git\cmd\git.exe"
-    Install-Configuration 'git\.gitconfig' "$HOME\.config\windots\gitconfig"
-    Install-Configuration 'git\.gitignore_global' "$HOME\.gitignore_global"
+    Install-Configuration "$config\git\.gitconfig" "$HOME\.config\windots\gitconfig"
+    Install-Configuration "$config\git\.gitignore_global" "$HOME\.gitignore_global"
 
     $include = "$HOME/.config/windots/gitconfig"
     $current = & $git config --global --get --default missing --fixed-value include.path $include
@@ -120,8 +127,8 @@ function Set-Terminal {
 
 function Set-Shells {
     $shell = "$HOME\.config\bash"
-    Install-Configuration 'bash\completions.bash' "$shell\completions.bash"
-    Write-Configuration "$shell\windots.bash" ([IO.File]::ReadAllText("$PSScriptRoot\shell\.bashrc"))
+    Install-Configuration "$config\bash\completions.bash" "$shell\completions.bash"
+    Install-Configuration "$PSScriptRoot\shell\.bashrc" "$shell\windots.bash"
     Add-StartupLine "$HOME\.bashrc" '[[ $MSYSTEM == UCRT64 ]] && source ~/.config/bash/windots.bash'
     $login = "$HOME\.bash_profile"
     if (!(Test-Path $login)) {
@@ -131,11 +138,11 @@ function Set-Shells {
     }
 
     $batConfig = & "$bin\bat.exe" --config-dir
-    Install-Configuration 'bat\dustveil.tmTheme' "$batConfig\themes\dustveil.tmTheme"
+    Install-Configuration "$config\bat\dustveil.tmTheme" "$batConfig\themes\dustveil.tmTheme"
     & "$bin\bat.exe" cache --build
 
     $profilePath = $PROFILE.CurrentUserAllHosts
-    Install-Configuration 'powershell\dustveil.ps1' "$(Split-Path $profilePath)\dustveil.ps1"
+    Install-Configuration "$config\powershell\dustveil.ps1" "$(Split-Path $profilePath)\dustveil.ps1"
     Add-StartupLine $profilePath '. "$PSScriptRoot\dustveil.ps1"'
 }
 

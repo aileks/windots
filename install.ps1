@@ -1,5 +1,4 @@
 #Requires -Version 5.1
-param([switch]$Link)
 
 $ErrorActionPreference = 'Stop'
 $msys = 'C:\msys64'
@@ -56,11 +55,9 @@ function Enable-WindowsFeatures {
 }
 
 if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') { throw 'Run this in x64 PowerShell on Windows 11 x64.' }
-if (!$Link) {
-    Install-Applications
-    Install-MsysPackages
-    Enable-WindowsFeatures
-}
+Install-Applications
+Install-MsysPackages
+Enable-WindowsFeatures
 
 $pwsh = "pwsh"
 & $pwsh -NoProfile -ExecutionPolicy Bypass -File "$PSScriptRoot\desktop\configure.ps1" -MsysRoot $msys
