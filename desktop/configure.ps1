@@ -41,9 +41,9 @@ function Set-Git {
     Install-Configuration 'git\.gitconfig' "$HOME\.config\windots\gitconfig"
     Install-Configuration 'git\.gitignore_global' "$HOME\.gitignore_global"
 
-    $include = '~/.config/windots/gitconfig'
+    $include = "$HOME/.config/windots/gitconfig"
     $current = & $git config --global --get --default missing --fixed-value include.path $include
-    if ($current -eq $include) { return }
+    if ($current -ne 'missing') { return }
 
     $gitConfig = "$HOME\.gitconfig"
     if ($env:GIT_CONFIG_GLOBAL) { $gitConfig = $env:GIT_CONFIG_GLOBAL }
