@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Environment
-export PATH="$(cygpath -Wu)/System32/OpenSSH:$HOME/.local/bin:$(cygpath -F 38)/Git/cmd:$HOME/.cargo/bin:$(cygpath -F 28)/Microsoft/WindowsApps:$PATH"
+export PATH="$(cygpath -Wu)/System32/OpenSSH:$HOME/.local/bin:$(cygpath -F 38)/Git/cmd:$(cygpath -F 38)/aeos:$HOME/.cargo/bin:$(cygpath -F 28)/Microsoft/WindowsApps:$PATH"
 export MSYS=winsymlinks:nativestrict
 export GREP_COLORS='mt=4;34'
 export LS_COLORS='rs=0:fi=37:di=37:ln=90:ex=34:pi=37:so=37:bd=37:cd=37:or=31:mi=31:su=37:sg=37:tw=37:ow=37:st=37'
@@ -36,6 +36,7 @@ alias gst='git status'
 alias gss='git status --short'
 alias gsw='git switch'
 alias e='emacs -nw'
+alias ff='fastfetch'
 
 fh() {
   local selection
