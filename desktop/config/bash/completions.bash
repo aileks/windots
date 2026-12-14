@@ -8,6 +8,15 @@ if [[ -r /usr/share/bash-completion/bash_completion ]]; then
   . /usr/share/bash-completion/bash_completion
 fi
 
+# git comes from Git for Windows, so MSYS2's bash-completion has no git script
+for git_completion in "$(cygpath -F 38)"/Git/{ucrt64,mingw64}/share/git/completion/git-completion.bash; do
+  if [[ -r $git_completion ]]; then
+    . "$git_completion"
+    break
+  fi
+done
+unset git_completion
+
 if declare -F _comp_command_offset >/dev/null; then
   # the default completion loader prevents bash's progcomp_alias fallback
   _complete_alias() {
