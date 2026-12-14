@@ -36,7 +36,6 @@ alias gst='git status'
 alias gss='git status --short'
 alias gsw='git switch'
 alias e='emacs -nw'
-alias ff='fastfetch'
 
 fh() {
   local selection
