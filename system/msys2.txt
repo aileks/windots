@@ -2,10 +2,10 @@ bash-completion
 diffutils
 mingw-w64-ucrt-x86_64-bat
 mingw-w64-ucrt-x86_64-emacs
+mingw-w64-ucrt-x86_64-fastfetch
 mingw-w64-ucrt-x86_64-fd
 mingw-w64-ucrt-x86_64-fzf
 mingw-w64-ucrt-x86_64-gcc
 mingw-w64-ucrt-x86_64-jq
 mingw-w64-ucrt-x86_64-ripgrep
-mingw-w64-ucrt-x86_64-ttf-iosevka-nerd
 mingw-w64-ucrt-x86_64-zoxide
